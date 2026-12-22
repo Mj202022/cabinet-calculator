@@ -1,82 +1,37 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14283f">
-<link rel="manifest" href="manifest.webmanifest">
-<title>محاسبه‌گر قیمت کابینت</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b32"><meta name="description" content="محاسبه‌گر حرفه‌ای قیمت کابینت"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Cabinet Pro | محاسبه‌گر کابینت</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#182536;font-family:Tahoma,Arial,sans-serif}
-header{background:#14283f;color:white;padding:22px 16px;border-radius:0 0 22px 22px}
-h1{font-size:21px;margin:0 0 7px}header p{margin:0;color:#cbd8e5;font-size:12px}
-main{max-width:680px;margin:auto;padding:14px}
-.card{background:white;border:1px solid #e1e7ee;border-radius:15px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #14283f0a}
-h2{font-size:15px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;font-size:12px;color:#526273;margin-bottom:5px}
-input{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:9px;font:inherit;font-size:14px;background:#fbfcfd}
-small{color:#718096;font-size:11px}
-.item{display:grid;grid-template-columns:1fr 95px;gap:8px;align-items:center;margin:9px 0}
-.item span{font-size:13px}
-button{border:0;border-radius:10px;padding:13px 16px;background:#16734b;color:white;font:inherit;font-weight:bold;width:100%;margin-top:8px}
-.result{background:#eaf6ef;border:1px solid #b9dfc8;border-radius:12px;padding:14px;margin-top:12px}
-.result strong{font-size:22px;color:#12633f;display:block;margin-top:5px}
-.muted{font-size:12px;color:#607080;line-height:1.8}
-@media(max-width:420px){.grid{grid-template-columns:1fr}.item{grid-template-columns:1fr 90px}}
-</style>
-</head>
+:root{--navy:#101b32;--navy2:#172641;--gold:#d8b45a;--gold2:#f0d58b;--bg:#f3f4f7;--ink:#202b3c;--muted:#788397;--line:#e4e7ed;--white:#fff;--green:#eaf5ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px}
+.top{background:linear-gradient(135deg,#0c162a,#1b2c4a);color:white;padding:25px 18px 22px;border-bottom:3px solid var(--gold)}.topin{max-width:850px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border:1px solid #d8b45a88;border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:24px;background:#ffffff0b}.brand h1{font-size:20px;margin:0 0 5px}.brand p{font-size:11px;color:#c3cada;margin:0}.topnote{margin-top:17px;color:#e2d4ad;font-size:11px}
+main{max-width:850px;margin:18px auto;padding:0 13px 38px}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px;box-shadow:0 5px 18px #15233a08}.head{display:flex;align-items:center;gap:10px;margin:0 0 15px;color:var(--navy);font-size:15px}.num{width:27px;height:27px;border-radius:9px;background:#f6f0df;color:#9a7628;display:grid;place-items:center;font-size:12px;font-weight:bold}.sub{font-size:11px;color:var(--muted);margin:-7px 0 14px}.label{display:block;color:#536074;font-size:12px;margin-bottom:7px}.input{width:100%;border:1px solid #dce1e9;background:#fbfcfe;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);outline:none;min-width:0}.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b45a22}.basewrap{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.unit{font-size:11px;color:var(--muted);padding:0 3px 12px}.items{display:grid;grid-template-columns:1fr 1fr;gap:9px}.item{border:1px solid #edf0f4;border-radius:12px;padding:10px;background:#fdfdfd;display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:end}.itemname{grid-column:1/-1;font-size:12px;font-weight:bold;color:#334158}.item .label{font-size:10px;margin-bottom:5px}.item .input{padding:9px;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.hint{font-size:11px;color:var(--muted);line-height:1.8;margin:12px 0 0}.result{background:linear-gradient(145deg,#111d34,#1d3152);border:1px solid #263b60;color:white;overflow:hidden;position:relative}.result:after{content:'₮';position:absolute;left:18px;top:5px;font-size:90px;color:#ffffff08;font-weight:bold}.result .head{color:white}.result .num{background:#d8b45a;color:#1b2740}.resultlabel{color:#d3d9e4;font-size:12px}.total{font-size:clamp(24px,5vw,34px);font-weight:bold;color:var(--gold2);margin:9px 0 16px;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{padding:10px;border:1px solid #ffffff19;border-radius:11px;background:#ffffff08}.stat span{display:block;color:#bfc8d7;font-size:10px;margin-bottom:6px}.stat strong{font-size:12px;color:#fff;overflow-wrap:anywhere}.profitbox{margin-top:10px;padding:11px;border-radius:11px;background:#d8b45a18;border:1px solid #d8b45a55;display:flex;justify-content:space-between;gap:10px;color:#f2dfad;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:bold;cursor:pointer}.primary{background:var(--gold);color:#17233a}.secondary{background:#eef1f5;color:#344258}.btn:active{transform:scale(.98)}.foot{text-align:center;color:#8791a0;font-size:10px;line-height:1.9;padding:5px 10px}.tag{display:inline-block;color:#92702a;background:#f8f1df;border-radius:20px;padding:5px 9px;font-size:10px;margin-right:auto}
+@media(max-width:520px){.top{padding:21px 15px}.brand h1{font-size:18px}.card{padding:14px;border-radius:14px}.items{grid-template-columns:1fr}.item{grid-template-columns:1fr 1fr}.grid{gap:9px}.input{padding:10px 9px;font-size:13px}.btn{flex:1;padding:12px 9px;font-size:12px}}
+@media print{body{background:white}.top{padding:14px}.card{box-shadow:none;break-inside:avoid}.actions,.hint{display:none}main{margin:8px auto}.result{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
 <body>
-<header><h1>محاسبه‌گر قیمت کابینت</h1><p>محاسبه سریع متراژ، هزینه‌ها، سود و قیمت پیشنهادی</p></header>
+<header class="top"><div class="topin"><div class="brand"><div class="logo">⌂</div><div><h1>Cabinet Pro</h1><p>سیستم هوشمند برآورد و قیمت‌گذاری کابینت</p></div></div><div class="topnote">نسخه حرفه‌ای · طراحی سرمه‌ای و طلایی</div></div></header>
 <main>
-<section class="card">
-<h2>۱. قیمت پایه و سود</h2>
-<div class="grid">
-<div><label>قیمت پایه هر متر (تومان)</label><input id="base" type="number" value="45000000"></div>
-<div><label>درصد سود</label><input id="profit" type="number" value="20"></div>
-</div>
-<small>قیمت‌ها را به تومان وارد کن.</small>
-</section>
-<section class="card">
-<h2>۲. مقدار کابینت‌ها (متر طول)</h2>
-<div id="items"></div>
-</section>
-<section class="card">
-<h2>۳. هزینه‌های جداگانه (تومان)</h2>
-<div class="grid">
-<div><label>برش و لبه‌چسبانی</label><input id="cut" type="number" value="0"></div>
-<div><label>حمل‌ونقل</label><input id="transport" type="number" value="0"></div>
-<div><label>مصرفی و متفرقه</label><input id="misc" type="number" value="0"></div>
-<div><label>دستمزد نصب</label><input id="install" type="number" value="0"></div>
-</div>
-<button onclick="calc()">محاسبه قیمت نهایی</button>
-<div class="result" aria-live="polite">
-<div class="muted">جمع قیمت کابینت و هزینه‌ها</div><b id="subtotal">۰ تومان</b>
-<div class="muted">مبلغ سود</div><b id="profitval">۰ تومان</b>
-<div class="muted">قیمت پیشنهادی نهایی</div><strong id="total">۰ تومان</strong>
-</div>
-</section>
-<p class="muted">ضرایب اولیه قابل تغییر هستند و برای برآورد اولیه‌اند؛ قیمت نهایی را با ابعاد، متریال و جزئیات پروژه تطبیق بده.</p>
+<section class="card"><h2 class="head"><span class="num">۱</span> قیمت پایه پروژه <span class="tag">ورودی اصلی</span></h2><div class="basewrap"><div><label class="label" for="base">قیمت هر متر کابینت کامل</label><input class="input" id="base" type="number" value="45000000" min="0" inputmode="numeric"></div><div class="unit">تومان / متر</div></div><p class="hint">قیمت پایه بازار را وارد کن؛ متراژ هر بخش با ضریب خودش محاسبه می‌شود.</p></section>
+<section class="card"><h2 class="head"><span class="num">۲</span> متراژ و ضرایب یونیت‌ها</h2><p class="sub">متراژ و ضریب هر بخش قابل ویرایش است.</p><div class="items" id="items"></div></section>
+<section class="card"><h2 class="head"><span class="num">۳</span> هزینه‌های مستقیم پروژه</h2><div class="grid">
+<div class="field"><label class="label">برش و لبه‌چسبانی (تومان)</label><input class="input cost" id="cut" type="number" value="0" min="0" inputmode="numeric"></div>
+<div class="field"><label class="label">حمل‌ونقل (تومان)</label><input class="input cost" id="transport" type="number" value="0" min="0" inputmode="numeric"></div>
+<div class="field"><label class="label">ابزار و مواد مصرفی (تومان)</label><input class="input cost" id="misc" type="number" value="0" min="0" inputmode="numeric"></div>
+<div class="field"><label class="label">دستمزد نصب (تومان)</label><input class="input cost" id="install" type="number" value="0" min="0" inputmode="numeric"></div>
+<div class="field"><label class="label">سایر هزینه‌ها (تومان)</label><input class="input cost" id="other" type="number" value="0" min="0" inputmode="numeric"></div>
+<div class="field"><label class="label">سود هدف (درصد)</label><input class="input" id="profit" type="number" value="20" min="0" max="500" inputmode="decimal"></div>
+</div><p class="hint">هزینه‌هایی را وارد کن که قبلاً داخل قیمت پایه لحاظ نشده‌اند تا دوباره‌شماری نشود.</p></section>
+<section class="card result"><h2 class="head"><span class="num">۴</span> جمع‌بندی و قیمت پیشنهادی</h2><div class="resultlabel">قیمت نهایی پیشنهادی به مشتری</div><div class="total" id="final">۰ تومان</div><div class="stats"><div class="stat"><span>جمع قیمت کابینت و یونیت‌ها</span><strong id="cabinetTotal">۰</strong></div><div class="stat"><span>جمع هزینه‌های مستقیم</span><strong id="costTotal">۰</strong></div><div class="stat"><span>هزینه تمام‌شده قبل از سود</span><strong id="beforeProfit">۰</strong></div><div class="stat"><span>قیمت نهایی محاسبه‌شده</span><strong id="finalSmall">۰</strong></div></div><div class="profitbox"><span>سود هدف پروژه</span><strong id="profitAmount">۰</strong></div></section>
+<section class="card"><div class="actions"><button class="btn primary" onclick="window.print()">چاپ / ذخیره PDF</button><button class="btn secondary" onclick="resetCosts()">صفر کردن هزینه‌ها</button><button class="btn secondary" onclick="resetAll()">شروع محاسبه جدید</button></div><p class="hint">برای نصب روی گوشی: از منوی Chrome گزینه «Install app» یا «افزودن به صفحه اصلی» را انتخاب کن.</p></section>
+<div class="foot">تمام مبالغ به تومان است · ضرایب پیشنهادی‌اند و با توجه به نقشه، عمق، نما و شرایط بازار قابل اصلاح هستند.</div>
 </main>
 <script>
-const rows=[
-["کابینت زمینی",0.6],["دیواری ۷۰ سانتی",0.4],["دیواری ۹۰ سانتی",0.6],
-["کمدی ۱۸۰ سانتی",1.8],["کمدی ۲۲۰ سانتی",2.2],["کمدی ۲۴۰ سانتی",2.4],["کمدی ۲۶۰ سانتی",2.6],
-["کاور یخچال",1],["کاور پکیج",0.6],["دکوراتیو",1],["اوپن / شبه‌جزیره",0.9]
-];
-const fmt=n=>new Intl.NumberFormat('fa-IR').format(Math.round(n))+" تومان";
-const root=document.getElementById("items");
-rows.forEach((r,i)=>{let d=document.createElement("div");d.className="item";d.innerHTML=`<span>${r[0]} <small>(ضریب ${r[1]})</small></span><input aria-label="${r[0]}" id="q${i}" type="number" min="0" step=".1" value="0">`;root.appendChild(d)});
-function calc(){
- let base=+document.getElementById("base").value||0, subtotal=0;
- rows.forEach((r,i)=>subtotal+=(+document.getElementById("q"+i).value||0)*r[1]*base);
- ["cut","transport","misc","install"].forEach(id=>subtotal+=(+document.getElementById(id).value||0));
- let p=subtotal*(+document.getElementById("profit").value||0)/100;
- document.getElementById("subtotal").textContent=fmt(subtotal);
- document.getElementById("profitval").textContent=fmt(p);
- document.getElementById("total").textContent=fmt(subtotal+p);
-}
-calc();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
-</script>
-</body></html>
+const rows=[["کابینت زمینی",.6],["کابینت دیواری ارتفاع ۷۰",.4],["کابینت دیواری ارتفاع ۹۰",.6],["کابینت ایستاده ارتفاع ۱۸۰",1.8],["کابینت ایستاده ارتفاع ۲۲۰",2.2],["کابینت ایستاده ارتفاع ۲۴۰",2.4],["کابینت ایستاده ارتفاع ۲۶۰",2.6],["کاور یخچال",1],["کاور پکیج",.6],["دکوراتیو / ویترین",1],["اوپن ساده / شبه‌جزیره",.9]];
+const items=document.getElementById('items');rows.forEach((r,i)=>{const e=document.createElement('div');e.className='item';e.innerHTML=`<div class="itemname">${r[0]}</div><div><label class="label">متراژ (متر)</label><input class="input" id="m${i}" type="number" min="0" step=".1" value="0" inputmode="decimal"></div><div><label class="label">ضریب</label><input class="input" id="c${i}" type="number" min="0" step=".1" value="${r[1]}" inputmode="decimal"></div>`;items.appendChild(e)});
+const n=id=>Math.max(0,Number(document.getElementById(id).value)||0);const fmt=v=>Math.round(v||0).toLocaleString('fa-IR')+' تومان';
+function calc(){let cab=0;rows.forEach((r,i)=>cab+=n('m'+i)*n('c'+i)*n('base'));const costs=['cut','transport','misc','install','other'].reduce((s,id)=>s+n(id),0);const pre=cab+costs,pa=pre*n('profit')/100,total=pre+pa;[['cabinetTotal',cab],['costTotal',costs],['beforeProfit',pre],['profitAmount',pa],['final',total],['finalSmall',total]].forEach(([id,v])=>document.getElementById(id).textContent=fmt(v))}
+document.addEventListener('input',calc);function resetCosts(){['cut','transport','misc','install','other'].forEach(id=>document.getElementById(id).value=0);calc()}function resetAll(){if(!confirm('همه ورودی‌ها به حالت اولیه برگردند؟'))return;document.getElementById('base').value=45000000;rows.forEach((r,i)=>{document.getElementById('m'+i).value=0;document.getElementById('c'+i).value=r[1]});resetCosts();document.getElementById('profit').value=20;calc()}calc();
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>

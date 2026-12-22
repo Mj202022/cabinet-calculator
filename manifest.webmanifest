@@ -1,1 +1,15 @@
-{"name": "محاسبه‌گر قیمت کابینت", "short_name": "قیمت کابینت", "start_url": "./index.html", "display": "standalone", "background_color": "#f2f5f8", "theme_color": "#14283f", "lang": "fa", "dir": "rtl", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
+{
+  "name": "Cabinet Pro | محاسبه‌گر قیمت کابینت",
+  "short_name": "Cabinet Pro",
+  "description": "سیستم هوشمند برآورد و قیمت‌گذاری کابینت",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4f7",
+  "theme_color": "#101b32",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
